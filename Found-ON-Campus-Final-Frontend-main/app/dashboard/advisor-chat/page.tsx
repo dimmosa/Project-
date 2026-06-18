@@ -201,7 +201,7 @@ export default function AdvisorChatPage() {
 
   useEffect(() => {
     // Socket setup
-    socket.current = io(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000')
+    socket.current = io(process.env.NEXT_PUBLIC_API_URL || 'https://found-on-campus-backend.onrender.com')
 
     const token = localStorage.getItem("token")
     if (token) {
@@ -329,8 +329,8 @@ export default function AdvisorChatPage() {
 
   const resolveVoicePlaybackUrl = (raw: string) => {
     const api = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "")
-    if (!api || !raw.startsWith("http://localhost:5000")) return raw
-    return `${api}${raw.slice("http://localhost:5000".length)}`
+    if (!api || !raw.startsWith("https://found-on-campus-backend.onrender.com")) return raw
+    return `${api}${raw.slice("https://found-on-campus-backend.onrender.com".length)}`
   }
 
   // Voice Recording

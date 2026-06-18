@@ -186,7 +186,7 @@ export default function AdvisorDashboardLayout({ children }: { children: React.R
         if (!token || !userStr) return
 
         const user = JSON.parse(userStr)
-        const socket = io(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000", {
+        const socket = io(process.env.NEXT_PUBLIC_API_URL || "https://found-on-campus-backend.onrender.com", {
             auth: { token },
         })
 
